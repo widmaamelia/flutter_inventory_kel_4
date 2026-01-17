@@ -36,7 +36,7 @@ class _HomeAdminPageState extends State<HomeAdminPage> {
     ];
   }
 
-  // --- HALAMAN PROFIL ADMIN (DESIGN PREMIUM) ---
+  // --- HALAMAN PROFIL ADMIN ---
   Widget _buildProfilePage() {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
@@ -59,7 +59,7 @@ class _HomeAdminPageState extends State<HomeAdminPage> {
             ),
             child: Column(
               children: [
-                // Avatar Admin dengan Glow
+                // Avatar Admin
                 Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
@@ -69,15 +69,25 @@ class _HomeAdminPageState extends State<HomeAdminPage> {
                   child: CircleAvatar(
                     radius: 50,
                     backgroundColor: bgColor,
-                    child: Icon(Icons.admin_panel_settings_rounded, size: 60, color: secondaryBlue),
+                    child: Icon(
+                      Icons.admin_panel_settings_rounded,
+                      size: 60,
+                      color: secondaryBlue,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 20),
+
                 Text(
                   widget.user.nama,
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: textColor),
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w900,
+                    color: textColor,
+                  ),
                 ),
                 const SizedBox(height: 4),
+
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                   decoration: BoxDecoration(
@@ -94,15 +104,24 @@ class _HomeAdminPageState extends State<HomeAdminPage> {
                     ),
                   ),
                 ),
+
                 const SizedBox(height: 32),
-                
-                _buildInfoTile(Icons.alternate_email_rounded, "Email Administrator", widget.user.email),
+
+                _buildInfoTile(
+                  Icons.alternate_email_rounded,
+                  "Email Administrator",
+                  widget.user.email,
+                ),
                 const Divider(height: 32),
-                _buildInfoTile(Icons.security_rounded, "Level Akses", "Full System Access (CRUD)"),
-                
+                _buildInfoTile(
+                  Icons.security_rounded,
+                  "Level Akses",
+                  "Full System Access (CRUD)",
+                ),
+
                 const SizedBox(height: 40),
 
-                // Tombol Logout dipertegas
+                // Tombol Logout
                 SizedBox(
                   width: double.infinity,
                   height: 55,
@@ -112,11 +131,19 @@ class _HomeAdminPageState extends State<HomeAdminPage> {
                       foregroundColor: Colors.redAccent,
                       elevation: 0,
                       side: const BorderSide(color: Colors.redAccent, width: 1.5),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
                     ),
                     onPressed: () => _showLogoutDialog(),
                     icon: const Icon(Icons.power_settings_new_rounded),
-                    label: const Text('LOGOUT DARI SISTEM', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+                    label: const Text(
+                      'LOGOUT DARI SISTEM',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -132,15 +159,32 @@ class _HomeAdminPageState extends State<HomeAdminPage> {
       children: [
         Container(
           padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(color: bgColor, borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(
+            color: bgColor,
+            borderRadius: BorderRadius.circular(12),
+          ),
           child: Icon(icon, color: secondaryBlue, size: 22),
         ),
         const SizedBox(width: 16),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: TextStyle(color: Colors.grey.shade400, fontSize: 11, fontWeight: FontWeight.bold)),
-            Text(value, style: TextStyle(color: textColor, fontWeight: FontWeight.bold, fontSize: 15)),
+            Text(
+              label,
+              style: TextStyle(
+                color: Colors.grey.shade400,
+                fontSize: 11,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              value,
+              style: TextStyle(
+                color: textColor,
+                fontWeight: FontWeight.bold,
+                fontSize: 15,
+              ),
+            ),
           ],
         )
       ],
@@ -151,14 +195,33 @@ class _HomeAdminPageState extends State<HomeAdminPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
-        title: const Text("Konfirmasi Logout", style: TextStyle(fontWeight: FontWeight.bold)),
-        content: const Text("Apakah Anda yakin ingin keluar dari Dashboard Admin?"),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(25),
+        ),
+        title: const Text(
+          "Konfirmasi Logout",
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        content: const Text(
+          "Apakah Anda yakin ingin keluar dari Dashboard Admin?",
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text("Batal")),
           TextButton(
-            onPressed: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const LoginPage())),
-            child: const Text("Ya, Keluar", style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold)),
+            onPressed: () => Navigator.pop(context),
+            child: const Text("Batal"),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const LoginPage()),
+            ),
+            child: const Text(
+              "Ya, Keluar",
+              style: TextStyle(
+                color: Colors.redAccent,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
         ],
       ),
@@ -171,18 +234,32 @@ class _HomeAdminPageState extends State<HomeAdminPage> {
       backgroundColor: bgColor,
       body: Stack(
         children: [
-          // Dekorasi Background Glow
-          Positioned(top: -50, right: -50, child: _buildGlow(200, primaryAmber.withOpacity(0.1))),
+          // Background Glow
+          Positioned(
+            top: -50,
+            right: -50,
+            child: _buildGlow(200, primaryAmber.withOpacity(0.1)),
+          ),
 
           Column(
             children: [
-              // HEADER ADMIN DIPERTEGAS (Custom AppBar)
+              // HEADER ADMIN
               Container(
-                padding: const EdgeInsets.only(top: 60, left: 24, right: 24, bottom: 25),
+                padding: const EdgeInsets.only(
+                  top: 60,
+                  left: 24,
+                  right: 24,
+                  bottom: 25,
+                ),
                 decoration: const BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.only(bottomLeft: Radius.circular(35), bottomRight: Radius.circular(35)),
-                  boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 10)],
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(35),
+                    bottomRight: Radius.circular(35),
+                  ),
+                  boxShadow: [
+                    BoxShadow(color: Colors.black12, blurRadius: 10),
+                  ],
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -190,14 +267,35 @@ class _HomeAdminPageState extends State<HomeAdminPage> {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text("ADMINISTRATOR", style: TextStyle(color: primaryAmber, fontWeight: FontWeight.w900, fontSize: 12, letterSpacing: 1.5)),
-                        Text(widget.user.nama, style: TextStyle(color: textColor, fontSize: 24, fontWeight: FontWeight.w900)),
+                        Text(
+                          "ADMINISTRATOR",
+                          style: TextStyle(
+                            color: primaryAmber,
+                            fontWeight: FontWeight.w900,
+                            fontSize: 12,
+                            letterSpacing: 1.5,
+                          ),
+                        ),
+                        Text(
+                          widget.user.nama,
+                          style: TextStyle(
+                            color: textColor,
+                            fontSize: 24,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
                       ],
                     ),
                     Container(
                       padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(color: secondaryBlue.withOpacity(0.1), borderRadius: BorderRadius.circular(15)),
-                      child: Icon(Icons.settings_suggest_rounded, color: secondaryBlue),
+                      decoration: BoxDecoration(
+                        color: secondaryBlue.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: Icon(
+                        Icons.settings_suggest_rounded,
+                        color: secondaryBlue,
+                      ),
                     )
                   ],
                 ),
@@ -214,9 +312,13 @@ class _HomeAdminPageState extends State<HomeAdminPage> {
         ],
       ),
 
-      // --- BOTTOM NAVIGATION BAR DIPERTEGAS (FLOATING ISLAND) ---
+      // --- BOTTOM NAVIGATION BAR ---
       bottomNavigationBar: Container(
-        padding: const EdgeInsets.only(bottom: 24, left: 16, right: 16), // Melayang
+        padding: const EdgeInsets.only(
+          bottom: 24,
+          left: 16,
+          right: 16,
+        ),
         child: Container(
           decoration: BoxDecoration(
             color: Colors.white,
@@ -253,15 +355,16 @@ class _HomeAdminPageState extends State<HomeAdminPage> {
     );
   }
 
-  // Helper untuk item navigasi dengan feedback visual yang kuat
-  BottomNavigationBarItem _buildNavItem(IconData icon, String label, int index) {
+  BottomNavigationBarItem _buildNavItem(
+      IconData icon, String label, int index) {
     bool isActive = _currentIndex == index;
     return BottomNavigationBarItem(
       icon: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: isActive ? primaryAmber.withOpacity(0.1) : Colors.transparent,
+          color:
+              isActive ? primaryAmber.withOpacity(0.1) : Colors.transparent,
           borderRadius: BorderRadius.circular(15),
         ),
         child: Icon(icon, size: isActive ? 28 : 24),
@@ -272,8 +375,19 @@ class _HomeAdminPageState extends State<HomeAdminPage> {
 
   Widget _buildGlow(double size, Color color) {
     return Container(
-      width: size, height: size,
-      decoration: BoxDecoration(shape: BoxShape.circle, color: color, boxShadow: [BoxShadow(color: color, blurRadius: 80, spreadRadius: 40)]),
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: color,
+        boxShadow: [
+          BoxShadow(
+            color: color,
+            blurRadius: 80,
+            spreadRadius: 40,
+          ),
+        ],
+      ),
     );
   }
 }

@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import '../models/distribution.dart';
 
 class DistributionService {
-  static const String baseUrl = "http://192.168.0.102:8083/distributions";
+  static const String baseUrl = "http://10.20.27.132:8083/distributions";
 
   // =========================
   // GET ALL

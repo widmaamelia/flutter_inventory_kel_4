@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import '../models/product.dart';
 
 class ProductService {
-  static const String baseUrl = "http://192.168.0.102:3001/products";
+  static const String baseUrl = "http://10.20.27.132:3001/products";
 
   // READ ALL
   static Future<List<Product>> getAllProducts() async {

@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_inventory_kel_4/models/distribution.dart';
+import 'package:flutter_inventory_kel_4/pages/distribution/distribution_detail_page.dart';
 import 'package:flutter_inventory_kel_4/services/distribution_service.dart';
 import 'package:flutter_inventory_kel_4/services/product_service.dart';
 import 'distribution_form_page.dart';
@@ -24,7 +25,6 @@ class _DistributionListPageState extends State<DistributionListPage> {
   Map<int, String> _productNames = {}; 
   bool _loadingProducts = true;
 
-  // --- PALET WARNA (Sesuai LoginPage) ---
   final Color primaryAmber = const Color(0xFFF59E0B);
   final Color secondaryBlue = const Color(0xFF2563EB);
   final Color bgColor = const Color(0xFFF1F5F9);
@@ -41,6 +41,7 @@ class _DistributionListPageState extends State<DistributionListPage> {
     try {
       final products = await ProductService.getAllProducts();
       final productMap = {for (var p in products) p.idProduk!: p.namaProduk};
+
       if (mounted) {
         setState(() {
           _productNames = productMap;
@@ -122,14 +123,18 @@ class _DistributionListPageState extends State<DistributionListPage> {
     return Scaffold(
       backgroundColor: bgColor,
       appBar: AppBar(
-        title: Text("Logistik Distribusi", 
-          style: TextStyle(color: textColor, fontWeight: FontWeight.bold)),
+        title: Text(
+          "Logistik Distribusi",
+          style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
+        ),
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
         iconTheme: IconThemeData(color: textColor),
       ),
-      floatingActionButton: widget.isAdmin
+
+      // 🔥 FAB hanya muncul untuk STAFF
+      floatingActionButton: (!widget.isAdmin && !widget.isKurir)
           ? FloatingActionButton.extended(
               backgroundColor: primaryAmber,
               onPressed: () async {
@@ -140,12 +145,15 @@ class _DistributionListPageState extends State<DistributionListPage> {
                 if (result == true) _loadData();
               },
               icon: const Icon(Icons.add, color: Colors.white),
-              label: const Text("Tambah Data", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+              label: const Text(
+                "Tambah Data",
+                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+              ),
             )
           : null,
+
       body: Stack(
         children: [
-          // Background Glow Decoration
           Positioned(top: -50, right: -50, child: _buildGlow(200, primaryAmber.withOpacity(0.05))),
           Positioned(bottom: -50, left: -50, child: _buildGlow(200, secondaryBlue.withOpacity(0.05))),
 
@@ -196,15 +204,22 @@ class _DistributionListPageState extends State<DistributionListPage> {
         child: Material(
           color: Colors.transparent,
           child: InkWell(
-            onTap: widget.isAdmin
-                ? () async {
-                    final result = await Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => DistributionFormPage(distribution: d)),
-                    );
-                    if (result == true) _loadData();
-                  }
-                : null,
+            // 🔥 SEMUA ROLE BISA TAP DETAIL
+            onTap: () async {
+              final result = await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => DistributionDetailPage(
+                    distribution: d,
+                    isStaff: !widget.isAdmin && !widget.isKurir, // 🔥 HANYA STAFF = TRUE
+                  ),
+                ),
+              );
+
+              if (result == true && !widget.isAdmin) {
+                _loadData();
+              }
+            },
             child: Column(
               children: [
                 Padding(
@@ -224,22 +239,30 @@ class _DistributionListPageState extends State<DistributionListPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(productName, 
-                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: textColor)),
+                            Text(
+                              productName,
+                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: textColor),
+                            ),
                             const SizedBox(height: 4),
                             Row(
                               children: [
                                 Icon(Icons.location_on_rounded, size: 14, color: primaryAmber),
                                 const SizedBox(width: 4),
-                                Expanded(child: Text(d.tujuan, 
-                                  style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
-                                  overflow: TextOverflow.ellipsis)),
+                                Expanded(
+                                  child: Text(
+                                    d.tujuan,
+                                    style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
                               ],
                             ),
                           ],
                         ),
                       ),
-                      if (widget.isAdmin)
+
+                      // ❌ DELETE hanya untuk STAFF
+                      if (!widget.isAdmin && !widget.isKurir)
                         IconButton(
                           onPressed: () => deleteItem(d.id!),
                           icon: Icon(Icons.delete_outline_rounded, color: Colors.red.shade300),
@@ -247,8 +270,7 @@ class _DistributionListPageState extends State<DistributionListPage> {
                     ],
                   ),
                 ),
-                
-                // Footer Card
+
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                   decoration: BoxDecoration(
@@ -261,13 +283,29 @@ class _DistributionListPageState extends State<DistributionListPage> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text("TANGGAL KIRIM", style: TextStyle(fontSize: 10, color: Colors.grey.shade500, fontWeight: FontWeight.bold)),
-                          Text(formatDate(d.tanggalKirim), style: TextStyle(fontWeight: FontWeight.bold, color: textColor, fontSize: 12)),
+                          Text(
+                            "TANGGAL KIRIM",
+                            style: TextStyle(
+                              fontSize: 10,
+                              color: Colors.grey.shade500,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Text(
+                            formatDate(d.tanggalKirim),
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: textColor,
+                              fontSize: 12,
+                            ),
+                          ),
                         ],
                       ),
                       Row(
                         children: [
                           _buildStatusBadge(d.statusPengiriman),
+
+                          // ✅ Hanya KURIR bisa ubah status
                           if (widget.isKurir) ...[
                             const SizedBox(width: 8),
                             _buildCourierAction(d),
@@ -340,7 +378,10 @@ class _DistributionListPageState extends State<DistributionListPage> {
         children: [
           Icon(Icons.local_shipping_outlined, size: 80, color: Colors.grey.shade300),
           const SizedBox(height: 16),
-          Text("Belum ada riwayat distribusi", style: TextStyle(color: Colors.grey.shade500, fontWeight: FontWeight.w500)),
+          Text(
+            "Belum ada riwayat distribusi",
+            style: TextStyle(color: Colors.grey.shade500, fontWeight: FontWeight.w500),
+          ),
         ],
       ),
     );
@@ -348,9 +389,11 @@ class _DistributionListPageState extends State<DistributionListPage> {
 
   Widget _buildGlow(double size, Color color) {
     return Container(
-      width: size, height: size,
+      width: size,
+      height: size,
       decoration: BoxDecoration(
-        shape: BoxShape.circle, color: color,
+        shape: BoxShape.circle,
+        color: color,
         boxShadow: [BoxShadow(color: color, blurRadius: 100, spreadRadius: 40)],
       ),
     );

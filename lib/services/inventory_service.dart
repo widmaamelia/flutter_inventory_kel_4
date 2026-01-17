@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import '../models/inventory.dart';
 
 class InventoryService {
-  static const String baseUrl = "http://192.168.0.102:8002/inventory";
+  static const String baseUrl = "http://10.20.27.132:8002/inventory";
 
   // READ ALL
   static Future<List<Inventory>> getAllInventory() async {

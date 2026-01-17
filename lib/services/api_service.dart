@@ -6,7 +6,7 @@ class ApiService {
   // GANTI IP sesuai komputer kamu:
   // - Emulator Android Studio: http://10.0.2.2:8001
   // - HP di jaringan yang sama: http://192.168.x.x:8001
-  static const String baseUrl = "http://192.168.0.102:8001";
+  static const String baseUrl = "http://10.20.27.132:8001";
 
   // ============================
   // LOGIN  -> POST /login
